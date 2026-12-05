@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PukaraLadrillos | Actualizar Cliente</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container my-5">
+      <h1 class="mb-4">Actualización de Clientes - PukaraLadrillos</h1>
+      <form
+        class="row g-3 needs-validation"
+        novalidate
+        th:action="@{/cliente/actualizar/{id}(id=${cliente.codigo})}"
+        method="post"
+        th:object="${cliente}"
+      >
+        <div class="col-md-4">
+          <label for="txtCod" class="form-label">Codigo:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtCod"
+            readonly
+            th:field="*{codigo}"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="txtNom" class="form-label">Nombre:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtNom"
+            required
+            th:field="*{nombre}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtApePat" class="form-label">Apellido Paterno:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtApePat"
+            required
+            th:field="*{apellidopaterno}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtApeMat" class="form-label">Apellido Materno:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtApeMat"
+            required
+            th:field="*{apellidomaterno}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtDoc" class="form-label">Documento:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtDoc"
+            required
+            th:field="*{numerodocumento}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="cboTipoDocumento" class="form-label"
+            >Tipo de Documento:</label
+          >
+          <select
+            class="form-select"
+            id="cboTipoDocumento"
+            required
+            th:field="*{tipodocumento.codigo}"
+          >
+            <option value="">Seleccione una opción</option>
+            <option
+              th:each="item : ${listatipodocumento}"
+              th:value="${item.codigo}"
+              th:text="${item.nombre}"
+            ></option>
+          </select>
+          <div class="invalid-feedback">Seleccione una opción por favor</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtFecReg" class="form-label">Fecha Nacimiento:</label>
+          <input
+            type="date"
+            class="form-control"
+            id="txtFecReg"
+            required
+            th:field="*{fechanacimiento}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtNac" class="form-label">Nacionalidad:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtNac"
+            required
+            th:field="*{nacionalidad}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtDir" class="form-label">Direccion:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtDir"
+            required
+            th:field="*{direccion}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtTel" class="form-label">Telefono:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtTel"
+            required
+            th:field="*{telefono}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtCel" class="form-label">Celular:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="txtCel"
+            required
+            th:field="*{celular}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="txtCor" class="form-label">Correo:</label>
+          <input
+            type="email"
+            class="form-control"
+            id="txtCor"
+            required
+            th:field="*{correo}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label for="cboDistrito" class="form-label">Distrito:</label>
+          <select
+            class="form-select"
+            id="cboDistrito"
+            required
+            th:field="*{distrito.codigo}"
+          >
+            <option value="">Seleccione una opción</option>
+            <option
+              th:each="item : ${listadistrito}"
+              th:value="${item.codigo}"
+              th:text="${item.nombre}"
+            ></option>
+          </select>
+          <div class="invalid-feedback">Seleccione una opción por favor</div>
+        </div>
+        <div class="col-md-4">
+          <label for="cboSexo" class="form-label">Sexo:</label>
+          <select
+            class="form-select"
+            id="cboSexo"
+            required
+            th:field="*{sexo.codigo}"
+          >
+            <option value="">Seleccione una opción</option>
+            <option
+              th:each="item : ${listasexo}"
+              th:value="${item.codigo}"
+              th:text="${item.nombre}"
+            ></option>
+          </select>
+          <div class="invalid-feedback">Seleccione una opción por favor</div>
+        </div>
+        <div class="col-md-4">
+          <label for="chkEst" class="form-label">Estado:</label>
+          <div class="form-check mt-2">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="chkEst"
+              th:field="*{estado}"
+            />
+            <label class="form-check-label" for="chkEst">Habilitado</label>
+          </div>
+        </div>
+        <div class="col-12 mt-4">
+          <button class="btn btn-success" type="submit">Actualizar</button>
+          <a th:href="@{/cliente/listar}" class="btn btn-dark">Regresar</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+        const forms = document.querySelectorAll(".needs-validation");
+        Array.from(forms).forEach((form) => {
+          form.addEventListener(
+            "submit",
+            (event) => {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add("was-validated");
+            },
+            false,
+          );
+        });
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

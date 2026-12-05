@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pukara Ladrillos | Detalle de Pedido</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container my-4">
+      <h1 class="mb-3">Detalle de Pedido</h1>
+      <a th:href="@{/pedido/listar}" class="btn btn-dark mb-3">Regresar</a>
+      <div class="card p-4 mb-4 bg-light" th:if="${pedido != null}">
+        <p>
+          <strong>Nro. Pedido:</strong> <span th:text="${pedido.codigo}"></span>
+        </p>
+        <p>
+          <strong>Fecha Pedido:</strong> <span th:text="${pedido.fecha}"></span>
+        </p>
+        <p>
+          <strong>Fecha Entrega:</strong>
+          <span th:text="${pedido.fechaEntrega}"></span>
+        </p>
+        <p>
+          <strong>Dirección Entrega:</strong>
+          <span th:text="${pedido.direccionEntrega}"></span>
+        </p>
+      </div>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Ladrillo</th>
+            <th>Unidad de Medida</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="det : ${detalle}">
+            <td
+              th:text="${det.producto != null ? det.producto.nombre : ''}"
+            ></td>
+            <td
+              th:text="${det.producto != null and det.producto.unidadmedida != null ? det.producto.unidadmedida.nombre : ''}"
+            ></td>
+            <td th:text="${det.cantidad}"></td>
+            <td
+              th:text="'S/. ' + ${#numbers.formatDecimal(det.precio, 1, 'COMMA', 2, 'POINT')}"
+            ></td>
+            <td
+              th:text="'S/. ' + ${#numbers.formatDecimal(det.cantidad * det.precio, 1, 'COMMA', 2, 'POINT')}"
+            ></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="text-end mt-3" th:if="${pedido != null}">
+        <p>
+          <strong>Subtotal:</strong>
+          <span
+            th:text="'S/. ' + ${#numbers.formatDecimal(pedido.subtotal, 1, 'COMMA', 2, 'POINT')}"
+          ></span>
+        </p>
+        <p>
+          <strong>IGV (18%):</strong>
+          <span
+            th:text="'S/. ' + ${#numbers.formatDecimal(pedido.igv, 1, 'COMMA', 2, 'POINT')}"
+          ></span>
+        </p>
+        <p class="fs-5">
+          <strong>Total:</strong>
+          <span
+            th:text="'S/. ' + ${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"
+          ></span>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

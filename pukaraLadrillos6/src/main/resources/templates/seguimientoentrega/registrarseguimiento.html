@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pukara Ladrillos | Registrar Seguimiento</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container my-4">
+      <h1 class="mb-3">Registrar Evento de Seguimiento de Entrega</h1>
+      <a th:href="@{/seguimientoentrega/listar}" class="btn btn-dark mb-3"
+        >Regresar</a
+      >
+      <form
+        class="row g-3 mb-4"
+        th:action="@{/seguimientoentrega/registrar}"
+        method="post"
+        th:object="${seguimiento}"
+      >
+        <input type="hidden" name="pedido.codigo" th:value="${pedido.codigo}" />
+
+        <div class="col-md-4">
+          <label class="form-label">Estado de Entrega</label>
+          <select class="form-select" th:field="*{estadoEntrega.codigo}" required>
+            <option value="">Seleccione estado</option>
+            <option
+              th:each="est : ${listaestadoentrega}"
+              th:value="${est.codigo}"
+              th:text="${est.nombre}"
+            ></option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="txtFecEvento" class="form-label"
+            >Fecha y Hora del Evento:</label
+          >
+          <input type="text" class="form-control" id="txtFecEvento" readonly />
+        </div>
+
+        <div class="col-md-4">
+          <label for="vehiculo" class="form-label">Vehículo</label>
+          <select
+            id="vehiculo"
+            class="form-select"
+            th:field="*{vehiculo.codigo}"
+            required
+          >
+            <option value="">-- Seleccione un vehículo --</option>
+            <option
+              th:each="veh : ${listavehiculo}"
+              th:value="${veh.codigo}"
+              th:text="${veh.placa + ' - ' + veh.marca}"
+              th:selected="${seguimiento.vehiculo != null and veh.codigo == seguimiento.vehiculo.codigo}"
+            ></option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="conductor" class="form-label">Conductor</label>
+          <select
+            id="conductor"
+            class="form-select"
+            th:field="*{conductor.codigo}"
+            required
+          >
+            <option value="">-- Seleccione un conductor --</option>
+            <option
+              th:each="cond : ${listaconductor}"
+              th:value="${cond.codigo}"
+              th:text="${cond.nombre + ' ' + cond.apellidopaterno}"
+              th:selected="${seguimiento.conductor != null and cond.codigo == seguimiento.conductor.codigo}"
+            ></option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Detalle del Evento</label>
+          <input
+            type="text"
+            class="form-control"
+            th:field="*{detalleEvento}"
+            required
+          />
+        </div>
+
+        <div class="col-12">
+          <button type="submit" class="btn btn-danger">Registrar Evento</button>
+        </div>
+      </form>
+
+      <h4>Historial del Pedido</h4>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Fecha Evento</th>
+            <th>Estado</th>
+            <th>Vehículo</th>
+            <th>Conductor</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="h : ${historial}">
+            <td
+              th:text="${#temporals.format(h.fechaEvento, 'dd/MM/yyyy HH:mm:ss')}"
+            ></td>
+            <td
+              th:text="${h.estadoEntrega != null ? h.estadoEntrega.nombre : ''}"
+            ></td>
+            <td
+              th:text="${h.vehiculo != null ? h.vehiculo.placa + ' - ' + h.vehiculo.marca : ''}"
+            ></td>
+            <td
+              th:text="${h.conductor != null ? h.conductor.nombre + ' ' + h.conductor.apellidopaterno : ''}"
+            ></td>
+            <td th:text="${h.detalleEvento}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script>
+      function actualizarFechaHora() {
+        let fecha = new Date();
+        let fechaHora = fecha.toLocaleString("es-PE");
+        document.getElementById("txtFecEvento").value = fechaHora;
+      }
+
+      actualizarFechaHora();
+      setInterval(actualizarFechaHora, 1000);
+    </script>
+  </body>
+</html>

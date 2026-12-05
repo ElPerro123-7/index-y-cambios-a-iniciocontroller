@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pukara Ladrillos | Menú Principal</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-body-tertiary">
+    <!-- Inicio de la barra de menú de ancho completo (fuera del .container) -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-dark w-100 shadow-sm"
+      data-bs-theme="dark"
+    >
+      <div class="container-fluid px-4">
+        <a
+          class="navbar-brand fw-semibold"
+          th:href="@{/menuprincipal}"
+          href="#inicio"
+        >
+          Pukara Ladrillos
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                th:href="@{/menuprincipal}"
+                href="#inicio"
+              >
+                Inicio
+              </a>
+            </li>
+
+            <!-- Mantenimiento Simple -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Mantenimiento Simple
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{/rol/listar}" href="#rol"
+                    >Rol</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/distrito/listar}"
+                    href="#distrito"
+                  >
+                    Distrito
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/tipodocumento/listar}"
+                    href="#tipodocumento"
+                  >
+                    Tipo de Documento
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/tipoladrillo/listar}"
+                    href="#tipoladrillo"
+                  >
+                    Tipo de Ladrillo
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/estadoentrega/listar}"
+                    href="#estadoentrega"
+                  >
+                    Estado de Entrega
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/estadocivil/listar}"
+                    href="#estadocivil"
+                  >
+                    Estado Civil
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{/sexo/listar}" href="#sexo"
+                    >Sexo</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/unidadmedida/listar}"
+                    href="#unidadmedida"
+                  >
+                    Unidad de Medida
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/vehiculo/listar}"
+                    href="#vehiculo"
+                  >
+                    Vehículo
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Mantenimiento Cruzado -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Mantenimiento Cruzado
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/productoladrillo/listar}"
+                    href="#productoladrillo"
+                  >
+                    Producto Ladrillo
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/cliente/listar}"
+                    href="#cliente"
+                  >
+                    Cliente
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/empleado/listar}"
+                    href="#empleado"
+                  >
+                    Empleado
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/conductor/listar}"
+                    href="#conductor"
+                  >
+                    Conductor
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Procesos -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Procesos
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/pedido/listar}"
+                    href="#pedido"
+                  >
+                    Pedidos
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    th:href="@{/seguimientoentrega/listar}"
+                    href="#seguimiento"
+                  >
+                    Seguimiento de Entrega
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Datos de la Cuenta  -->
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle rounded-2"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Cuenta
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li>
+                  <h6 class="dropdown-header">Información de la cuenta</h6>
+                </li>
+                <li>
+                  <span class="dropdown-item-text small">
+                    <strong>Empleado: </strong>
+                    <span th:text="${nombrecompleto}"></span>
+                  </span>
+                </li>
+                <li>
+                  <span class="dropdown-item-text small">
+                    <strong>Usuario: </strong>
+                    <span th:text="${usuario}"></span>
+                  </span>
+                </li>
+                <li>
+                  <span class="dropdown-item-text small">
+                    <strong>Rol: </strong>
+                    <span th:text="${rol}"></span>
+                  </span>
+                </li>
+                <li>
+                  <hr class="dropdown-divider" />
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    th:href="@{/logout}"
+                    href="#logout"
+                  >
+                    Cerrar Sesión
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Fin de la barra de menú -->
+
+    <!-- Inicio del contenedor principal para el contenido -->
+    <div class="container">
+      <!-- Bienvenida -->
+      <div class="p-4 mt-4 bg-white rounded-3 border shadow-sm">
+        <h1 class="h3 mb-2">Sistema de Gestión - Pukara Ladrillos</h1>
+        <p class="text-muted mb-0">
+          Administración de catálogos, clientes, empleados, pedidos y
+          seguimiento de entregas.
+        </p>
+      </div>
+    </div>
+    <!-- Fin del contenedor -->
+
+    <!-- Bootstrap 5.3 Bundle JS (incluye Popper para los dropdowns) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

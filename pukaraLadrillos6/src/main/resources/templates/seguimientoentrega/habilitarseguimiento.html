@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pukara Ladrillos | Habilitar Seguimiento</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container mt-4">
+      <h1 class="mb-3">Habilitar/Anular Seguimientos de Entrega</h1>
+      <div class="mb-3">
+        <a th:href="@{/seguimientoentrega/listar}" class="btn btn-dark"
+          >Regresar</a
+        >
+      </div>
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nro. Pedido</th>
+            <th>Estado Entrega</th>
+            <th>Vehículo</th>
+            <th>Conductor</th>
+            <th>Fecha Evento</th>
+            <th>Detalle</th>
+            <th>Estado</th>
+            <th>Habilitar</th>
+            <th>Anular</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="s : ${listaseguimiento}">
+            <th th:text="${s.codigo}"></th>
+            <td th:text="${s.pedido != null ? s.pedido.codigo : ''}"></td>
+            <td
+              th:text="${s.estadoEntrega != null ? s.estadoEntrega.nombre : ''}"
+            ></td>
+            <td
+              th:text="${s.vehiculo != null ? s.vehiculo.placa + ' - ' + s.vehiculo.marca : ''}"
+            ></td>
+            <td
+              th:text="${s.conductor != null ? s.conductor.nombre + ' ' + s.conductor.apellidopaterno : ''}"
+            ></td>
+            <td
+              th:text="${s.fechaEvento != null ? #temporals.format(s.fechaEvento, 'dd/MM/yyyy HH:mm') : ''}"
+            ></td>
+            <td th:text="${s.detalleEvento}"></td>
+            <td>
+              <span
+                th:class="${s.estado} ? 'badge bg-success' : 'badge bg-danger'"
+                th:text="${s.estado} ? 'Habilitado' : 'Anulado'"
+              ></span>
+            </td>
+            <td>
+              <a
+                th:href="@{/seguimientoentrega/habilitar/{id}(id=${s.codigo})}"
+                class="btn btn-warning btn-sm"
+                >Habilitar</a
+              >
+            </td>
+            <td>
+              <a
+                th:href="@{/seguimientoentrega/anular/{id}(id=${s.codigo})}"
+                class="btn btn-danger btn-sm"
+                >Anular</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-center mt-3">
+        <p class="text-muted">
+          Total de registros: <strong th:text="${totalregistros}"></strong> |
+          Página: <strong th:text="${paginaactual + 1}"></strong> de
+          <strong th:text="${totalpaginas}"></strong>
+        </p>
+      </div>
+      <nav aria-label="Paginación" th:if="${totalpaginas > 0}">
+        <ul class="pagination justify-content-center">
+          <li
+            class="page-item"
+            th:classappend="${paginaactual == 0} ? 'disabled'"
+          >
+            <a
+              class="page-link"
+              th:href="@{/seguimientoentrega/habilita(pagina=${paginaactual - 1})}"
+              >Anterior</a
+            >
+          </li>
+          <li
+            class="page-item"
+            th:each="i : ${#numbers.sequence(0, totalpaginas - 1)}"
+            th:classappend="${i == paginaactual} ? 'active'"
+          >
+            <a
+              class="page-link"
+              th:href="@{/seguimientoentrega/habilita(pagina=${i})}"
+              th:text="${i + 1}"
+            ></a>
+          </li>
+          <li
+            class="page-item"
+            th:classappend="${paginaactual == totalpaginas - 1} ? 'disabled'"
+          >
+            <a
+              class="page-link"
+              th:href="@{/seguimientoentrega/habilita(pagina=${paginaactual + 1})}"
+              >Siguiente</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

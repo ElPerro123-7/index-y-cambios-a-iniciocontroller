@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pukara Ladrillos | Habilitar Pedidos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container mt-4">
+    <h1 class="mb-3">Pedidos Anulados para Habilitar</h1>
+    <a th:href="@{/pedido/listar}" class="btn btn-dark mb-3">Regresar</a>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Nro. Pedido</th>
+          <th>Fecha Entrega</th>
+          <th>Dirección Entrega</th>
+          <th>Habilitar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="p : ${listapedido}">
+          <th th:text="${p.codigo}"></th>
+          <td th:text="${p.fechaEntrega}"></td>
+          <td th:text="${p.direccionEntrega}"></td>
+          <td><a th:href="@{/pedido/habilitar/{id}(id=${p.codigo})}" class="btn btn-warning btn-sm">Habilitar</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

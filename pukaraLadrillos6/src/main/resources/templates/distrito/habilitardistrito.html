@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PukaraLadrillos | Habilitar Distrito</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container-fluid px-5">
+      <h1 class="my-4">Habilitar/Deshabilitar Distritos - PukaraLadrillos</h1>
+      <a th:href="@{/distrito/listar}" class="btn btn-dark">Regresar</a>
+      <div class="mb-3"></div>
+
+      <div class="table-responsive">
+        <table
+          class="table table-striped table-hover table-bordered table-sm align-middle"
+        >
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Codigo</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Habilitar</th>
+              <th scope="col">Deshabilitar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="item : ${listadistrito}">
+              <th scope="row" th:text="${item.codigo}"></th>
+              <td th:text="${item.nombre}"></td>
+              <td
+                th:text="${item.estado} ? 'Habilitado' : 'Deshabilitado'"
+              ></td>
+              <td>
+                <a
+                  th:href="@{/distrito/habilitar/{id}(id=${item.codigo})}"
+                  class="btn btn-warning btn-sm"
+                  >Habilitar</a
+                >
+              </td>
+              <td>
+                <a
+                  th:href="@{/distrito/deshabilitar/{id}(id=${item.codigo})}"
+                  class="btn btn-danger btn-sm"
+                  >Deshabilitar</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="text-center mt-3">
+          <p class="text-muted">
+            Total de registros: <strong th:text="${totalregistros}"></strong> |
+            Página: <strong th:text="${paginaactual + 1}"></strong> de
+            <strong th:text="${totalpaginas}"></strong>
+          </p>
+        </div>
+        <nav aria-label="Paginación" th:if="${totalpaginas > 0}">
+          <ul class="pagination justify-content-center">
+            <li
+              class="page-item"
+              th:classappend="${paginaactual == 0} ? 'disabled'"
+            >
+              <a
+                class="page-link"
+                th:href="@{/distrito/habilita(pagina=${paginaactual - 1})}"
+                >Anterior</a
+              >
+            </li>
+            <li
+              class="page-item"
+              th:each="i : ${#numbers.sequence(0, totalpaginas - 1)}"
+              th:classappend="${i == paginaactual} ? 'active'"
+            >
+              <a
+                class="page-link"
+                th:href="@{/distrito/habilita(pagina=${i})}"
+                th:text="${i + 1}"
+              ></a>
+            </li>
+            <li
+              class="page-item"
+              th:classappend="${paginaactual == totalpaginas - 1} ? 'disabled'"
+            >
+              <a
+                class="page-link"
+                th:href="@{/distrito/habilita(pagina=${paginaactual + 1})}"
+                >Siguiente</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

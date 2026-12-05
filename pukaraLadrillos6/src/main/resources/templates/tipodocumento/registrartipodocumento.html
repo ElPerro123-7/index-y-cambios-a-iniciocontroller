@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PukaraLadrillos | Registrar Tipo de Documento</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container my-5">
+      <h1 class="mb-4">Registro de Tipos de Documento - PukaraLadrillos</h1>
+      <form
+        class="row g-3 needs-validation"
+        novalidate
+        th:action="@{/tipodocumento/registrar}"
+        method="post"
+        th:object="${tipodocumento}"
+      >
+        <div class="col-md-4">
+          <label for="fld1" class="form-label">Nombre:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="fld1"
+            maxlength="40"
+            required
+            th:field="*{nombre}"
+          />
+          <div class="invalid-feedback">Por favor ingrese este campo.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label for="chkEst" class="form-label">Estado:</label>
+          <div class="form-check mt-2">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="chkEst"
+              th:field="*{estado}"
+              required
+            />
+            <label class="form-check-label" for="chkEst">Habilitado</label>
+            <div class="invalid-feedback">Seleccione el estado</div>
+          </div>
+        </div>
+
+        <div class="col-12 mt-4">
+          <button class="btn btn-primary" type="submit">Registrar</button>
+          <a th:href="@{/tipodocumento/listar}" class="btn btn-dark">Regresar</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+        const forms = document.querySelectorAll(".needs-validation");
+        Array.from(forms).forEach((form) => {
+          form.addEventListener(
+            "submit",
+            (event) => {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add("was-validated");
+            },
+            false,
+          );
+        });
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
